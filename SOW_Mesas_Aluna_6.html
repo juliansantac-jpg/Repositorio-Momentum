@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de las 7 Mesas · Aluna Beach Club Torre B</title>
+<style>
+:root{
+  --navy:#0B2545; --teal:#13315C; --sand:#E5C170; --cream:#F4F1EA;
+  --ink:#1A1A1A; --muted:#6B6B6B; --line:#E0DCD2; --white:#FFFFFF;
+  --green:#15803D; --green-bg:#EAF4EC; --rust:#8D2B0B;
+  --cyan:#0E7490; --cyan-bg:#CFFAFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{ font-family:'Helvetica Neue',Arial,sans-serif; background:var(--cream); color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased; padding:40px 20px; }
+.doc{ max-width:920px; margin:0 auto; background:var(--white); border:1px solid var(--line); box-shadow:0 4px 24px rgba(11,37,69,0.08); }
+
+.head{ background:var(--navy); color:var(--white); padding:38px 44px; position:relative; }
+.head::after{ content:''; position:absolute; bottom:0; left:0; right:0; height:4px; background:var(--sand); }
+.head .eyebrow{ font-size:11px; font-weight:600; letter-spacing:1.5px; color:var(--sand); text-transform:uppercase; margin-bottom:12px; }
+.head h1{ font-size:30px; font-weight:700; letter-spacing:-0.5px; line-height:1.15; margin-bottom:10px; }
+.head .sub{ font-size:15px; color:#CDD5DF; max-width:670px; }
+.head .ver{ position:absolute; top:38px; right:44px; font-size:10px; font-weight:600; letter-spacing:1px; color:var(--navy); background:var(--sand); padding:5px 10px; border-radius:3px; }
+
+.content{ padding:40px 44px 44px; }
+.block{ margin-bottom:46px; }
+.block:last-child{ margin-bottom:0; }
+.kicker{ font-size:11px; font-weight:700; letter-spacing:1.2px; color:var(--rust); text-transform:uppercase; margin-bottom:8px; }
+.block h2{ font-size:22px; font-weight:700; color:var(--navy); letter-spacing:-0.3px; margin-bottom:6px; }
+.block .lead{ font-size:14px; color:var(--muted); max-width:790px; }
+.block .lead.body{ color:#3A3A3A; line-height:1.6; }
+
+.aud{ display:flex; align-items:center; gap:14px; background:var(--cream); border:1px solid var(--line); border-left:5px solid var(--sand); border-radius:4px; padding:16px 20px; margin-bottom:36px; }
+.aud .a-ico{ font-size:20px; } .aud .a-txt{ font-size:13px; color:#3A3A3A; line-height:1.5; } .aud .a-txt strong{ color:var(--navy); }
+
+.idea{ background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%); color:var(--white); padding:26px 32px; border-left:5px solid var(--sand); }
+.idea .label{ font-size:11px; font-weight:600; letter-spacing:1.5px; color:var(--sand); text-transform:uppercase; margin-bottom:10px; }
+.idea .frase{ font-size:18px; font-weight:600; line-height:1.5; letter-spacing:-0.2px; }
+.idea .frase strong{ color:var(--sand); font-weight:700; }
+
+/* MANDATO */
+.mandato{ background:#FBF6E9; border:1px solid var(--line); border-left:5px solid var(--sand); border-radius:4px; padding:24px 28px; }
+.mandato .m-cite{ font-size:10.5px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#9A7B1F; margin-bottom:12px; }
+.mandato p{ font-size:13.5px; color:#3A3A3A; line-height:1.6; margin-bottom:12px; } .mandato p:last-child{ margin-bottom:0; }
+.mandato strong{ color:var(--navy); }
+.mandato .quote{ font-size:14px; font-style:italic; color:var(--navy); border-left:3px solid var(--sand); padding-left:14px; margin:14px 0; line-height:1.55; }
+
+/* MOVIMIENTOS */
+.movs{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:stretch; margin-top:22px; }
+.mov{ background:var(--white); border:1px solid var(--line); border-top:4px solid var(--navy); padding:20px 18px; text-align:center; }
+.mov.m1{ border-top-color:var(--cyan); } .mov.m2{ border-top-color:var(--rust); } .mov.m3{ border-top-color:var(--green); }
+.mov .num{ font-size:10.5px; font-weight:700; letter-spacing:1px; color:var(--muted); margin-bottom:8px; }
+.mov .verbo{ font-size:17px; font-weight:700; color:var(--navy); margin-bottom:7px; letter-spacing:-0.3px; }
+.mov .desc{ font-size:12px; color:#3A3A3A; line-height:1.5; }
+.conector{ display:flex; align-items:center; justify-content:center; color:var(--sand); font-size:20px; font-weight:700; padding:0 8px; }
+.como{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+.como .c{ background:var(--cream); border:1px solid var(--line); border-radius:4px; padding:16px 18px; }
+.como .c .ci{ width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--sand); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; margin-bottom:10px; }
+.como .c .ct{ font-size:13px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+.como .c .cd{ font-size:12px; color:#3A3A3A; line-height:1.5; }
+
+/* OVERVIEW MESAS */
+.grupo{ margin-top:20px; }
+.grupo .gh{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.gtag{ font-size:10px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:4px 10px; border-radius:3px; }
+.gtag.explora{ background:var(--cyan-bg); color:var(--cyan); } .gtag.decide{ background:#FED7AA; color:var(--rust); } .gtag.ley{ background:#A7F3D0; color:var(--green); }
+.gsem{ font-size:11px; color:var(--muted); font-weight:600; }
+.ov{ display:flex; align-items:center; gap:14px; background:var(--cream); border:1px solid var(--line); border-radius:4px; padding:12px 16px; margin-bottom:7px; }
+.ov .ovl{ width:34px; height:34px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; color:var(--white); }
+.ov .ovt{ font-size:13.5px; color:#3A3A3A; } .ov .ovt strong{ color:var(--navy); }
+
+/* INVENTARIO */
+.inv{ display:flex; flex-direction:column; gap:10px; margin-top:22px; }
+.invc{ background:var(--white); border:1px solid var(--line); border-left:4px solid var(--navy); border-radius:4px; padding:16px 20px; }
+.invc .it{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+.invc .iname{ font-size:14.5px; font-weight:700; color:var(--navy); }
+.invc .istate{ font-size:10px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:3px 9px; border-radius:3px; background:#E8EEF4; color:var(--navy); border:1px solid #D3DEEA; }
+.invc .id{ font-size:13px; color:#3A3A3A; line-height:1.55; } .invc .id strong{ color:var(--navy); }
+.invc .iuse{ margin-top:8px; font-size:11.5px; color:var(--muted); } .invc .iuse strong{ color:var(--navy); }
+.inv-nota{ margin-top:14px; background:#FBF6E9; border:1px solid var(--line); border-radius:4px; padding:14px 18px; font-size:12.5px; color:#3A3A3A; line-height:1.55; } .inv-nota strong{ color:#9A7B1F; }
+
+/* PARTICIPACIÓN FLOW */
+.flow{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; margin-top:22px; align-items:stretch; }
+.fstep{ background:var(--white); border:1px solid var(--line); border-top:4px solid var(--cyan); padding:20px 20px; position:relative; }
+.fstep.s2{ border-top-color:var(--rust); } .fstep.s3{ border-top-color:var(--green); }
+.fstep .fn{ width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--sand); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; margin-bottom:12px; }
+.fstep .ft{ font-size:14px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.fstep .fd{ font-size:12.5px; color:#3A3A3A; line-height:1.55; }
+.flow .farr{ display:none; }
+
+/* DOS COSAS */
+.dos2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; }
+.dos2 .d2{ border:1px solid var(--line); border-radius:4px; padding:18px 20px; }
+.dos2 .d2.ley{ background:#FBF6E9; border-top:4px solid var(--sand); } .dos2 .d2.con{ background:#F0F8FB; border-top:4px solid var(--cyan); }
+.dos2 .d2 .d2h{ font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:7px; }
+.dos2 .d2.ley .d2h{ color:#9A7B1F; } .dos2 .d2.con .d2h{ color:var(--cyan); }
+.dos2 .d2 .d2t{ font-size:15px; font-weight:700; color:var(--navy); margin-bottom:7px; }
+.dos2 .d2 .d2d{ font-size:12.5px; color:#3A3A3A; line-height:1.55; }
+.cierre-idea{ margin-top:14px; background:var(--cream); border:1px solid var(--line); border-radius:4px; padding:15px 20px; font-size:13px; color:#3A3A3A; line-height:1.6; } .cierre-idea strong{ color:var(--navy); }
+
+/* FASE BAND */
+.fase-band{ display:flex; align-items:center; gap:12px; margin:0 0 18px; padding-bottom:10px; border-bottom:2px solid var(--line); }
+.fase-tag{ font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:5px 12px; border-radius:3px; }
+.fase-sem{ font-size:12px; color:var(--muted); font-weight:600; }
+.fase-tag.explora{ background:var(--cyan-bg); color:var(--cyan); } .fase-tag.decide{ background:#FED7AA; color:var(--rust); } .fase-tag.ley{ background:#A7F3D0; color:var(--green); }
+
+/* SOW */
+.sow{ border:1px solid var(--line); border-radius:5px; margin-bottom:20px; overflow:hidden; }
+.sow-head{ display:flex; align-items:center; gap:16px; padding:16px 22px; background:var(--cream); border-bottom:1px solid var(--line); }
+.sow-letra{ width:44px; height:44px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:800; color:var(--white); }
+.sow-htext .sh-t{ font-size:17px; font-weight:700; color:var(--navy); line-height:1.2; }
+.sow-htext .sh-sem{ font-size:11px; font-weight:600; color:var(--muted); margin-top:3px; }
+.sow-body{ padding:20px 22px 22px; }
+.sow-obj{ font-size:13.5px; color:#3A3A3A; line-height:1.55; margin-bottom:18px; } .sow-obj strong{ color:var(--navy); }
+.seg{ margin-bottom:16px; } .seg:last-child{ margin-bottom:0; }
+.seg-h{ font-size:10.5px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:var(--rust); margin-bottom:8px; }
+.seg-h .sub{ color:var(--muted); font-weight:600; text-transform:none; letter-spacing:0; }
+.qlist{ list-style:none; padding:0; margin:0; }
+.qlist li{ position:relative; padding-left:20px; font-size:13px; color:#2A2A2A; line-height:1.5; margin-bottom:7px; }
+.qlist li::before{ content:'›'; position:absolute; left:4px; top:-1px; color:var(--sand); font-weight:800; font-size:15px; }
+.qlist li:last-child{ margin-bottom:0; }
+.estructura{ counter-reset:rep; list-style:none; padding:0; margin:0; border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+.estructura li{ counter-increment:rep; position:relative; padding:10px 14px 10px 44px; font-size:13px; color:#2A2A2A; line-height:1.5; border-bottom:1px solid var(--line); background:var(--white); }
+.estructura li:last-child{ border-bottom:none; }
+.estructura li::before{ content:counter(rep); position:absolute; left:12px; top:9px; width:22px; height:22px; border-radius:50%; background:var(--navy); color:var(--sand); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.estructura li strong{ color:var(--navy); }
+.usedocs{ display:flex; flex-wrap:wrap; gap:7px; }
+.usedoc{ font-size:11.5px; font-weight:600; color:var(--navy); background:var(--white); border:1px solid var(--line); border-radius:20px; padding:5px 12px; }
+.adel{ background:var(--green-bg); border:1px solid #C3E0C9; border-radius:4px; padding:12px 16px; font-size:12.5px; color:#2C5234; line-height:1.55; }
+.adel strong{ color:var(--green); }
+.fm{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+.fm .fmcol{ padding:14px 16px; } .fm .fmcol.f{ background:#FBF6E9; border-right:1px solid var(--line); } .fm .fmcol.m{ background:#F0F8FB; }
+.fm .fmh{ font-size:10.5px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:7px; } .fm .fmcol.f .fmh{ color:#9A7B1F; } .fm .fmcol.m .fmh{ color:var(--cyan); }
+.fm .fmd{ font-size:12.5px; color:#3A3A3A; line-height:1.55; } .fm .fmd strong{ color:var(--navy); }
+
+.la{ background:var(--cyan); } .lb{ background:#0891B2; } .lc{ background:var(--rust); }
+.ld{ background:#B45309; } .le{ background:#92400E; } .lf{ background:var(--green); } .lg{ background:#166534; }
+
+.nota{ background:var(--cream); border:1px solid var(--line); border-left:5px solid var(--sand); border-radius:4px; padding:20px 24px; }
+.nota .n-t{ font-size:14px; font-weight:700; color:var(--navy); margin-bottom:8px; } .nota p{ font-size:13px; color:#3A3A3A; line-height:1.6; } .nota strong{ color:var(--navy); }
+
+footer{ text-align:center; padding:22px; font-size:11px; color:var(--muted); background:var(--cream); border-top:1px solid var(--line); }
+footer strong{ color:var(--navy); } footer .creditos{ margin-top:6px; font-size:10px; font-style:italic; opacity:0.85; }
+
+@media (max-width:760px){
+  body{ padding:0; } .doc{ border:none; }
+  .head{ padding:28px 24px; } .head h1{ font-size:23px; } .head .ver{ position:static; display:inline-block; margin-bottom:14px; }
+  .content{ padding:28px 24px; }
+  .movs{ grid-template-columns:1fr; } .conector{ transform:rotate(90deg); padding:8px 0; }
+  .como, .dos2, .fm, .flow{ grid-template-columns:1fr; }
+  .fm .fmcol.f{ border-right:none; border-bottom:1px solid var(--line); }
+}
+@media print{ body{ background:white; padding:0; } .doc{ box-shadow:none; border:none; } .sow, .block{ break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <div class="head">
+    <div class="ver">Guía de mesas · v1</div>
+    <div class="eyebrow">Aluna Beach Club Torre B · Comité del Reglamento</div>
+    <h1>Guía para el trabajo de las 7 mesas</h1>
+    <div class="sub">Documento que el comité entrega al líder de cada mesa. Explica el mandato, cómo trabajamos, qué materiales existen, y —en detalle— qué informe debe producir cada mesa y con qué estructura.</div>
+  </div>
+
+  <div class="content">
+
+    <div class="aud">
+      <div class="a-ico">👥</div>
+      <div class="a-txt"><strong>Para quién es:</strong> primero, para el líder y los integrantes de cada mesa. Pero está escrito para que después el Consejo y cualquier propietario también lo entiendan.</div>
+    </div>
+
+    <!-- 1. PARA QUÉ ES -->
+    <div class="block">
+      <div class="kicker">Empecemos por aquí</div>
+      <h2>¿Para qué es este documento?</h2>
+      <p class="lead body">El comité organizó el trabajo en siete mesas. Cada mesa es un grupo pequeño que estudia un tema y le entrega al comité <strong>un informe con una propuesta</strong>. Esta guía existe para que cada líder de mesa sepa exactamente qué tiene que producir: qué preguntas resolver, qué documentos usar, qué estructura debe tener su informe, y qué de eso pasa al reglamento. No es una votación ni una decisión: es la hoja de ruta de trabajo.</p>
+    </div>
+
+    <!-- 2. MANDATO -->
+    <div class="block">
+      <div class="kicker">De dónde viene el encargo</div>
+      <h2>El mandato: por qué existen las mesas</h2>
+      <p class="lead">Las mesas no son un ejercicio informal. Responden a lo que la propia reforma del reglamento dejó previsto.</p>
+      <div class="mandato" style="margin-top:18px">
+        <div class="m-cite">Proyecto de reforma al Reglamento · disposiciones sobre el sistema mixto (y artículos 78–79)</div>
+        <p>La reforma encarga al <strong>Consejo de Administración y a la Administración</strong> elaborar un reglamento interno para el funcionamiento del sistema mixto de ocupación y alojamiento —</p>
+        <div class="quote">…con participación de los copropietarios, y sometido a la aprobación de la Asamblea General.</div>
+        <p>Es decir: el reglamento del sistema mixto debe construirse <strong>con los propietarios, no a sus espaldas</strong>, y la decisión final es de la Asamblea. La reforma también confirma (artículos 78 y 79) que la copropiedad puede adoptar modelos mixtos bajo <strong>criterios objetivos</strong>, sin que queden en exclusiva de un solo operador. Las mesas son, justamente, el mecanismo para que esa participación ocurra de forma ordenada.</p>
+      </div>
+    </div>
+
+    <!-- 3. METODOLOGÍA -->
+    <div class="block">
+      <div class="kicker">Cómo trabajamos</div>
+      <h2>La metodología, en lo básico</h2>
+      <p class="lead">El proceso avanza en tres movimientos, en orden. Primero se entiende, después se decide, y al final se vuelve ley.</p>
+      <div class="movs">
+        <div class="mov m1"><div class="num">MOVIMIENTO 1</div><div class="verbo">Mirar afuera</div><div class="desc">Escuchamos operadores reales y estudiamos otros edificios mixtos. Resultado: información.</div></div>
+        <div class="conector">→</div>
+        <div class="mov m2"><div class="num">MOVIMIENTO 2</div><div class="verbo">Decidir adentro</div><div class="desc">Con esa información y lo que dijeron los propietarios, definimos cómo se opera, cuánto cuesta y quién gobierna.</div></div>
+        <div class="conector">→</div>
+        <div class="mov m3"><div class="num">MOVIMIENTO 3</div><div class="verbo">Volverlo ley</div><div class="desc">Los abogados convierten lo acordado en un solo reglamento, y la Asamblea lo vota.</div></div>
+      </div>
+      <div class="como">
+        <div class="c"><div class="ci">1</div><div class="ct">Cómo se arma una mesa</div><div class="cd">Un experto que orienta + propietarios que saben del tema + un miembro del comité que ordena.</div></div>
+        <div class="c"><div class="ci">2</div><div class="ct">Qué produce</div><div class="cd">No leyes: un informe con propuesta, opciones, pros y contras para que el comité y la Asamblea decidan.</div></div>
+        <div class="c"><div class="ci">3</div><div class="ct">Quién decide al final</div><div class="cd">Las mesas proponen y ordenan; nunca imponen. La última palabra siempre es de la Asamblea.</div></div>
+      </div>
+    </div>
+
+    <!-- 4. LAS 7 MESAS -->
+    <div class="block">
+      <div class="kicker">El mapa completo</div>
+      <h2>Las 7 mesas y su objetivo</h2>
+      <p class="lead">Cada mesa resuelve un solo tema. Así se ven todas, agrupadas por los tres movimientos.</p>
+      <div class="grupo">
+        <div class="gh"><span class="gtag explora">Mirar afuera</span><span class="gsem">Semanas 1–4</span></div>
+        <div class="ov"><div class="ovl la">A</div><div class="ovt"><strong>Escucha de operadores.</strong> Entender qué ofrece de verdad el mercado hotelero y bajo qué condiciones.</div></div>
+        <div class="ov"><div class="ovl lb">B</div><div class="ovt"><strong>Benchmarking de modelos.</strong> Aprender qué hicieron otros edificios mixtos parecidos.</div></div>
+      </div>
+      <div class="grupo">
+        <div class="gh"><span class="gtag decide">Decidir adentro</span><span class="gsem">Semanas 6–10</span></div>
+        <div class="ov"><div class="ovl lc">C</div><div class="ovt"><strong>Modelo de operación.</strong> Cuántos gestores, vía libre o cupos, y tarifa mínima.</div></div>
+        <div class="ov"><div class="ovl ld">D</div><div class="ovt"><strong>Modelo económico.</strong> Las cuotas, las comisiones y cómo se reparten los ingresos.</div></div>
+        <div class="ov"><div class="ovl le">E</div><div class="ovt"><strong>Gobierno y arranque.</strong> Quién manda en qué, y cómo arranca la operación por fases.</div></div>
+      </div>
+      <div class="grupo">
+        <div class="gh"><span class="gtag ley">Volverlo ley · acompañan todo el camino</span><span class="gsem">Semanas 1–14</span></div>
+        <div class="ov"><div class="ovl lf">F</div><div class="ovt"><strong>Comunicación y participación.</strong> Que toda la copropiedad se entere y participe.</div></div>
+        <div class="ov"><div class="ovl lg">G</div><div class="ovt"><strong>Acompañamiento jurídico.</strong> Convertir lo acordado en un solo reglamento, claro y legal.</div></div>
+      </div>
+    </div>
+
+    <!-- 5. INVENTARIO -->
+    <div class="block">
+      <div class="kicker">Lo que el comité ya tiene</div>
+      <h2>Qué se ha adelantado hasta hoy</h2>
+      <p class="lead">Estos son los materiales con los que las mesas van a trabajar. Cada informe parte de aquí: no se arranca de cero.</p>
+      <div class="inv">
+        <div class="invc"><div class="it"><span class="iname">1 · La metodología</span><span class="istate">Documento de trabajo</span></div><div class="id">El mapa del proceso completo: los tres movimientos en unas 14 semanas, cómo se arma cada mesa y en qué orden trabajan.</div></div>
+        <div class="invc"><div class="it"><span class="iname">2 · La encuesta a propietarios</span><span class="istate">Documento de trabajo</span></div><div class="id"><strong>178 propietarios respondieron.</strong> Cuatro perfiles y los consensos: 84% quiere operar, 81% pide proyecciones financieras antes de decidir, y acuerdo casi unánime en controles de acceso.</div><div class="iuse"><strong>La usan:</strong> mesas C, D, E y F.</div></div>
+        <div class="invc"><div class="it"><span class="iname">3 · El análisis de operadores ("de 17 a 3")</span><span class="istate">Documento de trabajo</span></div><div class="id">Partió de <strong>17 cadenas hoteleras y las filtró a las 3 más compatibles</strong> con Aluna, midiendo compatibilidad, inversión y control. Incluye un mapeo de 7 cadenas mundiales.</div><div class="iuse"><strong>La usan:</strong> mesas A, C y D.</div></div>
+        <div class="invc"><div class="it"><span class="iname">4 · El análisis de Alimentos y Bebidas (A&amp;B)</span><span class="istate">Documento de trabajo</span></div><div class="id">Explica por qué Aluna es un <strong>activo operativo</strong> (un beach club que genera valor) y por qué la gastronomía y los bares articulan la operación y valorizan todas las unidades, renten o no.</div><div class="iuse"><strong>La usan:</strong> mesas C y D.</div></div>
+        <div class="invc"><div class="it"><span class="iname">5 · El dossier comercial-institucional</span><span class="istate">Documento de trabajo</span></div><div class="id">Propone <strong>cómo se presentaría Aluna al mercado</strong>: las cuatro vías de participación, tres fondos económicos separados y la lógica de que cada actor gane de forma equilibrada.</div><div class="iuse"><strong>La usan:</strong> mesas A, D y E.</div></div>
+        <div class="invc"><div class="it"><span class="iname">6 · Los términos de referencia (TdR)</span><span class="istate">Documento de trabajo</span></div><div class="id">El borrador más detallado: propone <strong>qué condiciones le pediría Aluna a un operador</strong> —matriz de evaluación, puntos que no se negociarían, condiciones previas a la firma y proceso de negociación—. Define además las once secciones mínimas que debe cubrir el reglamento.</div><div class="iuse"><strong>La usan:</strong> mesas A, C, D y E.</div></div>
+        <div class="invc"><div class="it"><span class="iname">7 · Las propuestas de operadores recibidas</span><span class="istate">Documento de trabajo</span></div><div class="id">Tres operadores se acercaron antes del proceso formal: <strong>Bluedoors, 3C Hotels y HOPCO</strong> (3C ya opera un condohotel en Medellín).</div><div class="iuse"><strong>La usa:</strong> mesa A.</div></div>
+        <div class="invc"><div class="it"><span class="iname">8 · El proyecto de reforma al reglamento (RPH)</span><span class="istate">Documento de trabajo</span></div><div class="id">La reforma del reglamento de propiedad horizontal. Entre otras cosas, <strong>corrige una cláusula vieja que le daba veto al operador</strong> y es la que ordena construir el reglamento mixto con participación de los propietarios.</div><div class="iuse"><strong>La usan:</strong> mesas E y G.</div></div>
+        <div class="invc"><div class="it"><span class="iname">9 · La propuesta del antiguo operador</span><span class="istate">Documento de trabajo</span></div><div class="id">Un <strong>paquete de propuesta presentado por el antiguo operador (Luxury Landmarks)</strong> para reactivar la operación bajo un modelo contractual distinto, ya sea con su participación o sin ella. Incluye un modelo con fideicomiso (AR) y un paquete de implementación completo (índice 00 al 18 más el marco objetivo de operación hotelera): contratos de operación, niveles de operación, gobernanza, fondos y cronograma. Es un insumo de referencia más, en igualdad de condiciones que las demás propuestas.</div><div class="iuse"><strong>La usa:</strong> mesa A (y como referencia, mesas D y E).</div></div>
+        <div class="invc"><div class="it"><span class="iname">10 · El análisis de esa propuesta</span><span class="istate">Documento de trabajo</span></div><div class="id">Una <strong>revisión técnica del paquete anterior</strong>. Señala qué elementos sirven como punto de partida —separar el negocio de la copropiedad, estructura fiduciaria con cuentas trazables, reportes USALI, auditoría externa, comité técnico de seguimiento, contraprestación por zonas comunes— y cuáles requieren ajuste. Plantea las condiciones para una eventual negociación y un set de preguntas para una sesión de trabajo. Su posición: sirve como base de conversación, no para aprobarse en su estado actual.</div><div class="iuse"><strong>La usa:</strong> mesa A (y como referencia, mesas D, E y G).</div></div>
+      </div>
+      <div class="inv-nota"><strong>Sobre estos documentos:</strong> son fruto del trabajo del comité y de los aportes de propietarios que han sumado sus análisis e ideas al proceso —incluidas personas que participaron en su momento y que hoy pueden no estar activas en el comité—. Son material de trabajo colectivo, no decisiones tomadas ni documentos obligatorios. Las mesas los toman como punto de partida para confirmarlos, ajustarlos o reemplazarlos. Lo único que queda en firme es lo que apruebe la Asamblea.</div>
+    </div>
+
+    <!-- 6. CÓMO SE PARTICIPA -->
+    <div class="block">
+      <div class="kicker">Quién entra y cuándo</div>
+      <h2>Cómo se invita y se participa</h2>
+      <p class="lead">La participación se abre por etapas, para arrancar rápido sin dejar a nadie por fuera.</p>
+      <div class="flow">
+        <div class="fstep s1"><div class="fn">1</div><div class="ft">Arrancan los pre-inscritos</div><div class="fd">Los propietarios que en la encuesta dijeron que querían participar son los primeros invitados a las mesas. Ya hay una base lista (51 propietarios se ofrecieron). Con ellos se arman las primeras sesiones.</div></div>
+        <div class="fstep s2"><div class="fn">2</div><div class="ft">Se abre a toda la comunidad</div><div class="fd">Después, cualquier propietario puede sumarse a una mesa o enviar sus ideas, observaciones y notificaciones por los canales del proceso, aunque no esté en una mesa.</div></div>
+        <div class="fstep s3"><div class="fn">3</div><div class="ft">Todo se canaliza y se vota</div><div class="fd">La Mesa F recoge y ordena los aportes; cada mesa los integra a su informe; y lo acordado sube a la Asamblea, que tiene la última palabra.</div></div>
+      </div>
+    </div>
+
+    <!-- 7. REGLAMENTO VS CONTRATO -->
+    <div class="block">
+      <div class="kicker">Conviene tenerlo claro</div>
+      <h2>Las mesas construyen el reglamento, no el contrato</h2>
+      <p class="lead">El reglamento es la "ley de la casa": vale con cualquier operador. El contrato es lo que se firma con un operador puntual. Las mesas trabajan sobre el primero.</p>
+      <div class="dos2">
+        <div class="d2 ley"><div class="d2h">▸ Lo que construyen las mesas</div><div class="d2t">El Reglamento del Sistema Mixto</div><div class="d2d">Las reglas que valen con cualquier operador: las vías para operar, la convivencia, el acceso de huéspedes, quién manda en qué. Es permanente.</div></div>
+        <div class="d2 con"><div class="d2h">▸ Lo que se negocia después</div><div class="d2t">El contrato con el operador</div><div class="d2d">Lo que se acuerda caso por caso: la comisión, el plazo, las garantías. Lo negocia el Consejo y lo aprueba la Asamblea — no las mesas.</div></div>
+      </div>
+      <div class="cierre-idea">Por eso cada informe separa dos cosas: lo que propone <strong>volver regla</strong> (va al reglamento, no se negocia con nadie) y lo que deja como <strong>margen</strong> (el número exacto que se afina con el operador). Así la copropiedad nunca queda ni amarrada de más ni en blanco.</div>
+    </div>
+
+    <!-- 8. CÓMO LEER CADA MESA -->
+    <div class="block">
+      <div class="kicker">El corazón de esta guía</div>
+      <h2>Qué informe debe entregar cada mesa</h2>
+      <p class="lead">Para cada mesa encontrará: su objetivo, las preguntas que debe resolver, la <strong>estructura exacta del informe</strong> que entrega, los documentos que debe usar, el adelanto que ya existe, y qué de eso propone volver regla o dejar como margen.</p>
+    </div>
+
+    <!-- FASE 1 -->
+    <div class="block">
+      <div class="fase-band"><span class="fase-tag explora">Mirar afuera</span><span class="fase-sem">Semanas 1–4</span></div>
+
+      <!-- MESA A -->
+      <div class="sow">
+        <div class="sow-head"><div class="sow-letra la">A</div><div class="sow-htext"><div class="sh-t">Escucha de operadores</div><div class="sh-sem">Semanas 1–4</div></div></div>
+        <div class="sow-body">
+          <div class="sow-obj"><strong>Objetivo:</strong> entender qué ofrece de verdad el mercado hotelero y de gestión, y qué tan compatible es con un modelo mixto.</div>
+          <div class="seg"><div class="seg-h">Preguntas que debe resolver</div>
+            <ul class="qlist"><li>¿Qué comisiones e inversión inicial ofrece cada operador?</li><li>¿Qué control exige sobre la operación y las zonas comunes?</li><li>¿Acepta convivir con gestores e independientes, sin exclusividad ni veto?</li></ul></div>
+          <div class="seg"><div class="seg-h">Informe que entrega <span class="sub">· «Informe de escucha del mercado»</span></div>
+            <ol class="estructura">
+              <li><strong>Operadores y gestores entrevistados</strong> y por qué se eligieron</li>
+              <li><strong>Comisión e inversión</strong> que ofrece cada uno</li>
+              <li><strong>Control y exclusividad</strong> que exige cada uno</li>
+              <li><strong>Compatibilidad</strong> con el modelo mixto (3 vías, sin veto)</li>
+              <li><strong>Lectura de las 3 propuestas ya recibidas</strong> (Bluedoors, 3C, HOPCO)</li>
+              <li><strong>Conclusiones</strong> y señales para las mesas C, D y E</li>
+            </ol></div>
+          <div class="seg"><div class="seg-h">Documentos que debe usar</div><div class="usedocs"><span class="usedoc">Análisis 17→3</span><span class="usedoc">Dossier</span><span class="usedoc">Términos de referencia</span><span class="usedoc">Propuestas recibidas</span><span class="usedoc">Propuesta del antiguo operador</span><span class="usedoc">Análisis de esa propuesta</span></div></div>
+          <div class="seg"><div class="adel"><strong>Adelanto a la fecha:</strong> ya están el análisis 17→3, el mapeo de 7 cadenas, las 3 propuestas recibidas y una revisión técnica de la propuesta del antiguo operador. Falta hacer las entrevistas y consolidar el informe en estas semanas.</div></div>
+          <div class="seg"><div class="fm"><div class="fmcol f"><div class="fmh">▸ Propone volver REGLA</div><div class="fmd">Nada todavía. Produce <strong>información</strong> para las mesas siguientes.</div></div><div class="fmcol m"><div class="fmh">▸ Deja como MARGEN</div><div class="fmd">Datos reales del mercado para que C, D y E decidan con base.</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- MESA B -->
+      <div class="sow">
+        <div class="sow-head"><div class="sow-letra lb">B</div><div class="sow-htext"><div class="sh-t">Benchmarking de modelos</div><div class="sh-sem">Semanas 1–4</div></div></div>
+        <div class="sow-body">
+          <div class="sow-obj"><strong>Objetivo:</strong> aprender de otros edificios mixtos comparables qué reglas funcionaron y cuáles fallaron.</div>
+          <div class="seg"><div class="seg-h">Preguntas que debe resolver</div>
+            <ul class="qlist"><li>¿Qué reglas de convivencia usaron para que residentes y huéspedes coexistan?</li><li>¿Cómo repartieron ingresos y costos entre quienes operan y quienes no?</li><li>¿Qué les generó conflictos y qué es replicable en Aluna?</li></ul></div>
+          <div class="seg"><div class="seg-h">Informe que entrega <span class="sub">· «Informe de casos comparables»</span></div>
+            <ol class="estructura">
+              <li><strong>Casos seleccionados</strong> (3 a 5) y criterios de selección</li>
+              <li><strong>Modelo de convivencia</strong> de cada caso</li>
+              <li><strong>Modelo económico</strong> y reparto de cargas</li>
+              <li><strong>Qué falló</strong> en cada caso y por qué</li>
+              <li><strong>Recomendaciones replicables</strong> para Aluna</li>
+            </ol></div>
+          <div class="seg"><div class="seg-h">Documentos que debe usar</div><div class="usedocs"><span class="usedoc">Encuesta</span><span class="usedoc">Términos de referencia</span></div></div>
+          <div class="seg"><div class="adel"><strong>Adelanto a la fecha:</strong> el caso de 3C en Medellín ya está identificado como referencia real. Falta sumar 2 a 4 casos más y consolidar el informe.</div></div>
+          <div class="seg"><div class="fm"><div class="fmcol f"><div class="fmh">▸ Propone volver REGLA</div><div class="fmd">Nada todavía. Aporta <strong>evidencia</strong> para las decisiones de la fase siguiente.</div></div><div class="fmcol m"><div class="fmh">▸ Deja como MARGEN</div><div class="fmd">Ejemplos reales para calibrar topes y límites.</div></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BISAGRA -->
+    <div class="block">
+      <div class="nota"><div class="n-t">Entre las dos fases · Semana 5</div><p>Con los informes de A y B más la encuesta, el comité arma un <strong>diagnóstico</strong> que identifica las decisiones grandes y se las reparte a las mesas C, D y E. Hoy ya se ven cuatro temas a resolver: cuántos gestores se permiten, vía libre o cupos, si se fija tarifa mínima, y el hecho de que las zonas comunes incompletas son una barrera física previa (lo señala el 57% de la encuesta).</p></div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="block">
+      <div class="fase-band"><span class="fase-tag decide">Decidir adentro</span><span class="fase-sem">Semanas 6–10 · arrancan escalonadas</span></div>
+
+      <!-- MESA C -->
+      <div class="sow">
+        <div class="sow-head"><div class="sow-letra lc">C</div><div class="sow-htext"><div class="sh-t">Modelo de operación</div><div class="sh-sem">Semanas 6–9</div></div></div>
+        <div class="sow-body">
+          <div class="sow-obj"><strong>Objetivo:</strong> definir cómo conviven las distintas formas de operar dentro del edificio.</div>
+          <div class="seg"><div class="seg-h">Preguntas que debe resolver</div>
+            <ul class="qlist"><li>¿Cuántos gestores se permiten y con qué requisitos?</li><li>¿Hay vía libre para operar o se fijan cupos?</li><li>¿Se fija una tarifa mínima para que nadie tire los precios?</li><li>¿Qué exclusividades, si alguna, tendría el operador?</li></ul></div>
+          <div class="seg"><div class="seg-h">Informe que entrega <span class="sub">· «Propuesta de modelo de operación»</span></div>
+            <ol class="estructura">
+              <li><strong>Las tres vías</strong> y cómo conviven dentro del edificio</li>
+              <li><strong>Número de gestores</strong> y requisitos de habilitación (con opciones)</li>
+              <li><strong>Vía libre vs. cupos</strong> (opciones con pros y contras)</li>
+              <li><strong>Tarifa mínima</strong> (opciones)</li>
+              <li><strong>Exclusividades del operador</strong> y sus límites</li>
+              <li><strong>Recomendación</strong> de la mesa</li>
+            </ol></div>
+          <div class="seg"><div class="seg-h">Documentos que debe usar</div><div class="usedocs"><span class="usedoc">Encuesta (4 perfiles)</span><span class="usedoc">Informe Mesa A</span><span class="usedoc">Informe Mesa B</span><span class="usedoc">Análisis A&amp;B</span></div></div>
+          <div class="seg"><div class="adel"><strong>Adelanto a la fecha:</strong> el dossier ya propone un punto de partida (hasta 3 gestores, con piso y techo de unidades por gestor) y la encuesta da los 4 perfiles. La mesa los confirma o ajusta.</div></div>
+          <div class="seg"><div class="fm"><div class="fmcol f"><div class="fmh">▸ Propone volver REGLA</div><div class="fmd">Que conviven las <strong>tres vías</strong>; que el operador no tiene exclusividad sobre el edificio; que existe un registro de gestores autorizados.</div></div><div class="fmcol m"><div class="fmh">▸ Deja como MARGEN</div><div class="fmd">El valor exacto de la tarifa mínima y el número final de gestores.</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- MESA D -->
+      <div class="sow">
+        <div class="sow-head"><div class="sow-letra ld">D</div><div class="sow-htext"><div class="sh-t">Modelo económico</div><div class="sh-sem">Semanas 7–10</div></div></div>
+        <div class="sow-body">
+          <div class="sow-obj"><strong>Objetivo:</strong> definir cuánto cuesta participar y cómo se reparten ingresos y gastos de forma justa.</div>
+          <div class="seg"><div class="seg-h">Preguntas que debe resolver</div>
+            <ul class="qlist"><li>¿Cuáles son las cuotas, por tipo de apartamento?</li><li>¿Qué techo tienen las comisiones del operador y de los gestores?</li><li>¿Cómo se reparten los ingresos de la operación?</li><li>¿Cómo se garantiza que quien no opera no pague los costos de quien sí?</li></ul></div>
+          <div class="seg"><div class="seg-h">Informe que entrega <span class="sub">· «Propuesta económica con proyecciones»</span></div>
+            <ol class="estructura">
+              <li><strong>Cuotas</strong> por tipología de apartamento</li>
+              <li><strong>Techos de comisión</strong> (operador y gestores)</li>
+              <li><strong>Reparto de ingresos</strong> y cascada de los fondos</li>
+              <li><strong>Regla de no subsidio cruzado</strong></li>
+              <li><strong>Proyecciones</strong> en tres escenarios (bajo, medio, alto)</li>
+              <li><strong>Recomendación</strong> de la mesa</li>
+            </ol></div>
+          <div class="seg"><div class="seg-h">Documentos que debe usar</div><div class="usedocs"><span class="usedoc">Encuesta (81% pide proyecciones)</span><span class="usedoc">Informe Mesa A</span><span class="usedoc">Dossier (3 fondos)</span><span class="usedoc">Análisis A&amp;B</span></div></div>
+          <div class="seg"><div class="adel"><strong>Adelanto a la fecha:</strong> el dossier ya plantea los tres fondos separados y la lógica de cascada. Falta aterrizar las cifras y las proyecciones con los datos reales del informe de Mesa A.</div></div>
+          <div class="seg"><div class="fm"><div class="fmcol f"><div class="fmh">▸ Propone volver REGLA</div><div class="fmd">Que <strong>nadie subsidie a nadie</strong>; que las comisiones tengan techo; que los fondos estén separados. Los niveles los propone la mesa, partiendo del TdR.</div></div><div class="fmcol m"><div class="fmh">▸ Deja como MARGEN</div><div class="fmd">La comisión exacta dentro del techo y el valor preciso de las cuotas.</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- MESA E -->
+      <div class="sow">
+        <div class="sow-head"><div class="sow-letra le">E</div><div class="sow-htext"><div class="sh-t">Gobierno y arranque</div><div class="sh-sem">Semanas 8–10</div></div></div>
+        <div class="sow-body">
+          <div class="sow-obj"><strong>Objetivo:</strong> definir quién decide qué en la operación, y cómo se arranca de forma ordenada.</div>
+          <div class="seg"><div class="seg-h">Preguntas que debe resolver</div>
+            <ul class="qlist"><li>¿Qué decide la Asamblea, el Consejo, un comité de seguimiento y el operador?</li><li>¿Cuáles son el alcance y los límites del operador?</li><li>¿Qué controles de acceso son obligatorios desde el día uno?</li><li>¿En qué fases arranca, y qué debe estar listo antes del primer huésped?</li></ul></div>
+          <div class="seg"><div class="seg-h">Informe que entrega <span class="sub">· «Mapa de gobierno y plan de arranque»</span></div>
+            <ol class="estructura">
+              <li><strong>Quién decide qué</strong> (Asamblea, Consejo, comité, operador)</li>
+              <li><strong>Alcance y límites</strong> del operador</li>
+              <li><strong>Controles de acceso</strong> de huéspedes obligatorios</li>
+              <li><strong>Supervisión y auditoría</strong> de la operación</li>
+              <li><strong>Fases de arranque</strong> y condiciones mínimas para el primer huésped</li>
+            </ol></div>
+          <div class="seg"><div class="seg-h">Documentos que debe usar</div><div class="usedocs"><span class="usedoc">Encuesta (controles)</span><span class="usedoc">Informe Mesa B</span><span class="usedoc">Dossier (CAOH)</span><span class="usedoc">Reforma del reglamento</span></div></div>
+          <div class="seg"><div class="adel"><strong>Adelanto a la fecha:</strong> la reforma ya fija la separación de roles y el no veto del operador; el dossier ya define el comité de vigilancia (CAOH). La mesa los traduce en un mapa operativo y un plan de fases.</div></div>
+          <div class="seg"><div class="fm"><div class="fmcol f"><div class="fmh">▸ Propone volver REGLA</div><div class="fmd">Que operador y administración son <strong>figuras separadas</strong>; que el operador <strong>no puede vetar</strong> a la Asamblea; que hay un comité que vigila con auditoría externa.</div></div><div class="fmcol m"><div class="fmh">▸ Deja como MARGEN</div><div class="fmd">Los indicadores, los reportes y el calendario exacto de arranque.</div></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="block">
+      <div class="fase-band"><span class="fase-tag ley">Volverlo ley · acompañan todo el camino</span><span class="fase-sem">Semanas 1–14</span></div>
+
+      <!-- MESA F -->
+      <div class="sow">
+        <div class="sow-head"><div class="sow-letra lf">F</div><div class="sow-htext"><div class="sh-t">Comunicación y participación</div><div class="sh-sem">Semanas 1–14</div></div></div>
+        <div class="sow-body">
+          <div class="sow-obj"><strong>Objetivo:</strong> lograr que toda la copropiedad esté informada y pueda participar en cada paso.</div>
+          <div class="seg"><div class="seg-h">Preguntas que debe resolver</div>
+            <ul class="qlist"><li>¿Por qué canales se informa a cada perfil de propietario?</li><li>¿Cómo se convoca a las mesas y se suman nuevos propietarios?</li><li>¿Cómo se recoge la idea de quien no está en una mesa?</li></ul></div>
+          <div class="seg"><div class="seg-h">Informe que entrega <span class="sub">· «Plan de comunicación y participación»</span></div>
+            <ol class="estructura">
+              <li><strong>Mapa de canales</strong> por perfil de propietario</li>
+              <li><strong>Calendario</strong> de boletines e hitos del proceso</li>
+              <li><strong>Mecanismo de convocatoria</strong> y postulación a las mesas</li>
+              <li><strong>Canal para recibir ideas</strong> y notificaciones de quien no está en mesas</li>
+              <li><strong>Materiales</strong> para la socialización y la Asamblea</li>
+            </ol></div>
+          <div class="seg"><div class="seg-h">Documentos que debe usar</div><div class="usedocs"><span class="usedoc">Encuesta (canales)</span><span class="usedoc">Dashboard de postulados</span><span class="usedoc">Avances de todas las mesas</span></div></div>
+          <div class="seg"><div class="adel"><strong>Adelanto a la fecha:</strong> ya existen el dashboard de postulados por mesa y varias piezas (metodología, ruta del comité). Falta el plan continuo y el canal formal de ideas.</div></div>
+          <div class="seg"><div class="fm"><div class="fmcol f"><div class="fmh">▸ Propone volver REGLA</div><div class="fmd">El principio de <strong>transparencia</strong>: ninguna decisión llega a votación sin comunicarse antes.</div></div><div class="fmcol m"><div class="fmh">▸ Deja como MARGEN</div><div class="fmd">No define reglas de fondo. Sostiene la legitimidad del proceso.</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- MESA G -->
+      <div class="sow">
+        <div class="sow-head"><div class="sow-letra lg">G</div><div class="sow-htext"><div class="sh-t">Acompañamiento jurídico</div><div class="sh-sem">Semanas 1–14</div></div></div>
+        <div class="sow-body">
+          <div class="sow-obj"><strong>Objetivo:</strong> convertir todo lo acordado en un solo reglamento, claro y compatible con la ley.</div>
+          <div class="seg"><div class="seg-h">Preguntas que debe resolver</div>
+            <ul class="qlist"><li>¿Cómo se traduce cada decisión de las mesas en articulado legal?</li><li>¿Qué debe quedar en el reglamento y qué pertenece al contrato?</li><li>¿Qué mayorías se necesitan para que la Asamblea lo apruebe?</li></ul></div>
+          <div class="seg"><div class="seg-h">Informe que entrega <span class="sub">· «Reglamento del Sistema Mixto redactado»</span></div>
+            <ol class="estructura">
+              <li><strong>Articulado</strong> del Reglamento Operativo, sobre las once secciones mínimas</li>
+              <li><strong>Mapa de qué es regla y qué es contrato</strong>, para que no se mezclen</li>
+              <li><strong>Compatibilidad legal</strong> (Ley 675, normas turísticas, consumidor, datos)</li>
+              <li><strong>Mayorías requeridas</strong> para la Asamblea</li>
+              <li><strong>Versión final</strong> lista para socializar y votar</li>
+            </ol></div>
+          <div class="seg"><div class="seg-h">Documentos que debe usar</div><div class="usedocs"><span class="usedoc">Propuestas de C, D y E</span><span class="usedoc">Reforma del reglamento</span><span class="usedoc">Términos de referencia</span><span class="usedoc">Conceptos externos</span></div></div>
+          <div class="seg"><div class="adel"><strong>Adelanto a la fecha:</strong> el proyecto de reforma al RPH ya está redactado y el TdR ya lista las once secciones mínimas del reglamento. La mesa integra y redacta la versión final.</div></div>
+          <div class="seg"><div class="fm"><div class="fmcol f"><div class="fmh">▸ Propone volver REGLA</div><div class="fmd">Esta mesa <strong>redacta el reglamento</strong>: pone en palabras legales las decisiones de las demás. No decide el fondo; le da forma.</div></div><div class="fmcol m"><div class="fmh">▸ Deja como MARGEN</div><div class="fmd">Separa con cuidado regla permanente de cláusula negociable del contrato.</div></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CIERRE -->
+    <div class="block">
+      <div class="nota"><div class="n-t">En resumen</div><p>Cada mesa toma los documentos del inventario, resuelve sus preguntas y entrega un informe con la estructura definida, que separa lo que va al reglamento de lo que se negocia después. El proceso arranca con los pre-inscritos y se abre a toda la comunidad. <strong>Las mesas proponen y ordenan; nunca imponen. La última palabra siempre es de la Asamblea.</strong></p></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>Comité del Reglamento del Sistema Mixto</strong> · Aluna Beach Club Torre B · 2026 · Guía de trabajo de las mesas, no constituye votación ni decisión vinculante.
+    <div class="creditos">Construido con el trabajo del comité y los aportes de los propietarios que han sumado al proceso.</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
